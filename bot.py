@@ -53,6 +53,7 @@ TELEGRAM_REPLY_RETRIES = 2
 TELEGRAM_REPLY_RETRY_DELAY_SECONDS = 1
 MAX_QUESTION_LENGTH = 4000
 MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024
+PYTHONANYWHERE_PROXY_URL = "http://proxy.server:3128"
 MAX_VOICE_SIZE_BYTES = 20 * 1024 * 1024
 MAX_GENERATED_IMAGE_BYTES = 50 * 1024 * 1024
 MAX_HISTORY_MESSAGES = 10
@@ -1514,8 +1515,11 @@ def build_application() -> Application:
     application = (
         Application.builder()
         .token(telegram_token)
+        .proxy(PYTHONANYWHERE_PROXY_URL)
+        .get_updates_proxy(PYTHONANYWHERE_PROXY_URL)
         .request(
             HTTPXRequest(
+                proxy=PYTHONANYWHERE_PROXY_URL,
                 connection_pool_size=8,
                 connect_timeout=60,
                 read_timeout=90,
@@ -1525,6 +1529,7 @@ def build_application() -> Application:
         )
         .get_updates_request(
             HTTPXRequest(
+                proxy=PYTHONANYWHERE_PROXY_URL,
                 connection_pool_size=1,
                 connect_timeout=20,
                 read_timeout=30,
