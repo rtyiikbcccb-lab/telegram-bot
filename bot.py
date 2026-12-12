@@ -38,8 +38,6 @@ from telegram.ext import (
     MessageHandler,
     filters,
 )
-from telegram.request import HTTPXRequest
-
 load_dotenv()
 
 logging.basicConfig(
@@ -1517,26 +1515,6 @@ def build_application() -> Application:
         .token(telegram_token)
         .proxy(PYTHONANYWHERE_PROXY_URL)
         .get_updates_proxy(PYTHONANYWHERE_PROXY_URL)
-        .request(
-            HTTPXRequest(
-                proxy=PYTHONANYWHERE_PROXY_URL,
-                connection_pool_size=8,
-                connect_timeout=60,
-                read_timeout=90,
-                write_timeout=60,
-                pool_timeout=20,
-            )
-        )
-        .get_updates_request(
-            HTTPXRequest(
-                proxy=PYTHONANYWHERE_PROXY_URL,
-                connection_pool_size=1,
-                connect_timeout=20,
-                read_timeout=30,
-                write_timeout=30,
-                pool_timeout=10,
-            )
-        )
         .build()
     )
     application.add_error_handler(log_error)
